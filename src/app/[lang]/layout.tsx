@@ -4,6 +4,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale, getDirection } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/types/content";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const notoArabic = Noto_Sans_Arabic({
@@ -42,12 +43,14 @@ export default function LangLayout({
 }) {
   if (!isLocale(params.lang)) notFound();
   const lang = params.lang as Locale;
+  const dict = getDictionary(lang);
   const dir = getDirection(lang);
 
   return (
     <html lang={lang} dir={dir}>
       <body className={`${inter.variable} ${notoArabic.variable} font-sans bg-background text-foreground antialiased`}>
         <div className="min-h-screen flex flex-col">
+          <SiteHeader lang={lang} dict={dict} />
           <main className="flex-1">{children}</main>
         </div>
       </body>
