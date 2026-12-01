@@ -16,7 +16,7 @@ const accentClass: Record<DimensionId, string> = {
 function DimensionGlyph({ id }: { id: DimensionId }) {
   const c = "currentColor";
   return (
-    <svg viewBox="0 0 80 80" className="w-16 h-16" fill="none" stroke={c} strokeWidth="2" aria-hidden>
+    <svg viewBox="0 0 80 80" className="w-14 h-14 sm:w-16 sm:h-16" fill="none" stroke={c} strokeWidth="2" aria-hidden>
       {id === "0d" && <circle cx="40" cy="40" r="3.5" fill={c} stroke="none" />}
       {id === "1d" && <line x1="16" y1="40" x2="64" y2="40" />}
       {id === "2d" && <rect x="20" y="20" width="40" height="40" />}
@@ -43,15 +43,15 @@ export default function HomePage({ params }: { params: { lang: string } }) {
   const lang = params.lang;
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-      <section className="max-w-3xl mb-16 sm:mb-24">
-        <h1 className="text-4xl sm:text-6xl font-medium tracking-tight text-balance mb-6">
+    <div className="flex min-h-[100dvh] flex-col">
+      <section className="max-w-6xl w-full mx-auto px-6 pt-12 sm:pt-16 pb-8 sm:pb-10">
+        <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-balance mb-4">
           {dict.home.title}
         </h1>
         <p className="text-lg sm:text-xl text-muted">{dict.home.subtitle}</p>
       </section>
 
-      <section aria-label={dict.home.progressionLabel}>
+      <section aria-label={dict.home.progressionLabel} className="flex-1 max-w-6xl w-full mx-auto px-6 pb-10">
         <div className="grid gap-0 sm:grid-cols-5 border-t border-border">
           {dimensionIds.map((id, i) => {
             const d = dict.dimensions[id];
@@ -59,9 +59,9 @@ export default function HomePage({ params }: { params: { lang: string } }) {
               <div key={id} className="relative">
                 <Link
                   href={`/${lang}/dimension/${id}`}
-                  className="group block py-8 sm:py-10 sm:px-4 border-b sm:border-b-0 sm:border-e border-border h-full hover:bg-black/[0.015] transition-colors"
+                  className="group block py-5 sm:py-6 sm:px-4 border-b sm:border-b-0 sm:border-e border-border h-full hover:bg-black/[0.015] transition-colors"
                 >
-                  <div className={`${accentClass[id]} mb-5`}>
+                  <div className={`${accentClass[id]} mb-4`}>
                     <DimensionGlyph id={id} />
                   </div>
                   <div className="text-xs tracking-[0.18em] text-muted mb-2">{d.number}</div>
@@ -72,7 +72,7 @@ export default function HomePage({ params }: { params: { lang: string } }) {
                   </span>
                 </Link>
                 {i < dimensionIds.length - 1 && (
-                  <div className="hidden sm:block absolute top-14 -end-3 text-muted text-lg" aria-hidden>
+                  <div className="hidden sm:block absolute top-10 -end-3 text-muted text-lg" aria-hidden>
                     →
                   </div>
                 )}
@@ -82,7 +82,7 @@ export default function HomePage({ params }: { params: { lang: string } }) {
         </div>
       </section>
 
-      <section className="mt-16 sm:mt-20">
+      <section className="max-w-6xl w-full mx-auto px-6 pb-10 sm:pb-14">
         <Link
           href={`/${lang}/journey`}
           className="inline-flex items-center gap-3 border border-foreground px-6 py-3 text-sm tracking-wide hover:bg-foreground hover:text-background transition-colors"
