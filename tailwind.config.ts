@@ -9,8 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: "var(--bg)",
+        foreground: "var(--text)",
+        muted: "var(--muted)",
+        border: "var(--border)",
+        dim: {
+          "0d": "var(--dim-0d)",
+          "1d": "var(--dim-1d)",
+          "2d": "var(--dim-2d)",
+          "3d": "var(--dim-3d)",
+          "4d": "var(--dim-4d)",
+        },
+      },
+      fontFamily: {
+        sans: ["var(--font-inter)", "var(--font-noto-arabic)", "system-ui", "sans-serif"],
       },
     },
   },
