@@ -26,66 +26,66 @@
   **Commit:** `phase(1): 1.3 - scaffold project structure`
 
 ## Phase 2 — Design System & i18n Foundation
-- [ ] **2.1 Design tokens and global styles** — Implement palette, typography, spacing, focus styles, flat editorial UI primitives in Tailwind/theme/CSS variables.  
+- [x] **2.1 Design tokens and global styles** — Implement palette, typography, spacing, focus styles, flat editorial UI primitives in Tailwind/theme/CSS variables.  
   **Commit:** `phase(2): 2.1 - add design tokens and base styles`
-- [ ] **2.2 i18n routing and dictionaries** — Add locale config (`en`,`fr`,`ar`), typed translation dictionaries, locale-aware routing/layout, default `en`.  
+- [x] **2.2 i18n routing and dictionaries** — Add locale config (`en`,`fr`,`ar`), typed translation dictionaries, locale-aware routing/layout, default `en`.  
   **Commit:** `phase(2): 2.2 - add i18n routing and dictionaries`
-- [ ] **2.3 RTL/LTR layout support** — Set `dir` by locale, use logical CSS utilities, mirror layout where appropriate, keep math/visualization orientation correct.  
+- [x] **2.3 RTL/LTR layout support** — Set `dir` by locale, use logical CSS utilities, mirror layout where appropriate, keep math/visualization orientation correct.  
   **Commit:** `phase(2): 2.3 - add rtl layout support`
-- [ ] **2.4 Language selector and persistence** — Add unobtrusive header language switcher; persist selection in localStorage/cookie; no mixed-language UI.  
+- [x] **2.4 Language selector and persistence** — Add unobtrusive header language switcher; persist selection in localStorage/cookie; no mixed-language UI.  
   **Commit:** `phase(2): 2.4 - add language selector persistence`
 
 ## Phase 3 — App Shell & Home
-- [ ] **3.1 App header and navigation shell** — Minimal header with product name, language selector, simple nav/home link; responsive and accessible.  
+- [x] **3.1 App header and navigation shell** — Minimal header with product name, language selector, simple nav/home link; responsive and accessible.  
   **Commit:** `phase(3): 3.1 - add app shell`
-- [ ] **3.2 Home screen** — Title/subtitle, 0D→4D progression, independent dimension cards, “Start the journey” CTA. Calm editorial layout.  
+- [x] **3.2 Home screen** — Title/subtitle, 0D→4D progression, independent dimension cards, “Start the journey” CTA. Calm editorial layout.  
   **Commit:** `phase(3): 3.2 - build home screen`
-- [ ] **3.3 Dimension progress component** — Reusable unobtrusive progression indicator usable on home and lesson pages.  
+- [x] **3.3 Dimension progress component** — Reusable unobtrusive progression indicator usable on home and lesson pages.  
   **Commit:** `phase(3): 3.3 - add dimension progress component`
 
 ## Phase 4 — Lesson Framework
-- [ ] **4.1 Lesson content schema** — Typed `DimensionLesson` model with discover/see/explore/understand/continue, beginner/intermediate/advanced text, memory sentence.  
+- [x] **4.1 Lesson content schema** — Typed `DimensionLesson` model with discover/see/explore/understand/continue, beginner/intermediate/advanced text, memory sentence.  
   **Commit:** `phase(4): 4.1 - add lesson content schema`
-- [ ] **4.2 Lesson shell component** — Reusable layout for all dimensions: question, visual, experiment, explanation, continue/home controls.  
+- [x] **4.2 Lesson shell component** — Reusable layout for all dimensions: question, visual, experiment, explanation, continue/home controls.  
   **Commit:** `phase(4): 4.2 - add lesson shell`
-- [ ] **4.3 Experiment primitives** — Shared controls (slider, toggle, reset), caption block, reduced-motion hook, accessible canvas wrapper.  
+- [x] **4.3 Experiment primitives** — Shared controls (slider, toggle, reset), caption block, reduced-motion hook, accessible canvas wrapper.  
   **Commit:** `phase(4): 4.3 - add experiment primitives`
 
 ## Phase 5 — Dimension Levels (test gate per level)
 ### 5A — 0D Point
-- [ ] **5A.1 0D content** — EN/FR/AR content: point concept, memory sentence, captions.  
+- [x] **5A.1 0D content** — EN/FR/AR content: point concept, memory sentence, captions.  
   **Commit:** `phase(5a): 1 - add 0d content`
-- [ ] **5A.2 0D experiment** — Interactive movable point; shows position, no size; mouse/touch/keyboard; reduced-motion safe.  
+- [x] **5A.2 0D experiment** — Interactive movable point; shows position, no size; mouse/touch/keyboard; reduced-motion safe.  
   **Commit:** `phase(5a): 2 - implement 0d point experiment`
 - [ ] **5A.3 0D QA** — Verify accessibility, responsiveness, RTL, and “7-year-old test”.  
   **Commit:** `phase(5a): 3 - polish and qa 0d`
 
 ### 5B — 1D Line
-- [ ] **5B.1 1D content** — Line concept translations and memory sentence.  
+- [x] **5B.1 1D content** — Line concept translations and memory sentence.  
   **Commit:** `phase(5b): 1 - add 1d content`
-- [ ] **5B.2 1D experiment** — Point traces/creates line; constrained 1-axis movement; coordinate readout.  
+- [x] **5B.2 1D experiment** — Point traces/creates line; constrained 1-axis movement; coordinate readout.  
   **Commit:** `phase(5b): 2 - implement 1d line experiment`
 - [ ] **5B.3 1D QA** — Test constraints, a11y, RTL, mobile.  
   **Commit:** `phase(5b): 3 - polish and qa 1d`
 
 ### 5C — 2D Flat Surface
-- [ ] **5C.1 2D content** — Flat surface/Flatland/sphere intersection content.  
+- [x] **5C.1 2D content** — Flat surface/Flatland/sphere intersection content.  
   **Commit:** `phase(5c): 1 - add 2d content`
-- [ ] **5C.2 2D experiment** — XY movement, line-to-square visual, sphere-through-plane intersection: point→growing circle→largest→shrinking→point→none.  
+- [x] **5C.2 2D experiment** — XY movement, line-to-square visual, sphere-through-plane intersection: point→growing circle→largest→shrinking→point→none.  
   **Commit:** `phase(5c): 2 - implement 2d plane experiment`
 - [ ] **5C.3 2D QA** — Validate intersection math/visual clarity.  
   **Commit:** `phase(5c): 3 - polish and qa 2d`
 
 ### 5D — 3D Spatial World
-- [ ] **5D.1 3D content** — Depth/cube content and translations.  
+- [x] **5D.1 3D content** — Depth/cube content and translations.  
   **Commit:** `phase(5d): 1 - add 3d content`
-- [ ] **5D.2 3D experiment** — Square extrudes to cube; orbit/inspect faces/edges/vertices; compare 2D square vs 3D cube.  
+- [x] **5D.2 3D experiment** — Square extrudes to cube; orbit/inspect faces/edges/vertices; compare 2D square vs 3D cube.  
   **Commit:** `phase(5d): 2 - implement 3d cube experiment`
 - [ ] **5D.3 3D QA** — Test controls, performance, touch/orbit behavior.  
   **Commit:** `phase(5d): 3 - polish and qa 3d`
 
 ### 5E — 4D Fourth Spatial Dimension
-- [ ] **5E.1 4D math module** — Vec4/mat4, tesseract 16 vertices/32 edges, 4D rotation planes (XW/YW/ZW/etc.), 4D→3D projection. Unit-test core math.  
+- [x] **5E.1 4D math module** — Vec4/mat4, tesseract 16 vertices/32 edges, 4D rotation planes (XW/YW/ZW/etc.), 4D→3D projection. Unit-test core math.  
   **Commit:** `phase(5e): 1 - add 4d math module`
 - [ ] **5E.2 4D content** — Accurate 4D spatial dimension content; no time/alien claims; projection/shadow language.  
   **Commit:** `phase(5e): 2 - add 4d content`
@@ -123,3 +123,12 @@
 - Flat, calm, editorial UI; no forbidden visual gimmicks.
 - Keyboard/touch/mouse supported; reduced-motion respected.
 - `lint`, `typecheck`/build pass.
+
+## Phase 7 — Quality, Accessibility, and Performance
+- [ ] **7.1 Accessibility pass** — Keyboard, focus, semantics, ARIA labels, contrast, reduced motion, captions.
+- [ ] **7.2 Responsive and RTL QA** — Mobile/tablet/desktop, EN/FR/AR, RTL layout integrity, math notation readability.
+- [ ] **7.3 Performance pass** — Dynamic imports for heavy experiments, canvas sizing/DPR, bundle check, build/lint clean.
+
+## Phase 8 — Release Readiness
+- [ ] **8.1 Documentation** — Update README with architecture, content model, i18n, math notes, dev commands, and known limitations.
+- [ ] **8.2 Final QA checklist** — Verify all acceptance criteria; confirm 7-year-old test; confirm no placeholder interactions.
