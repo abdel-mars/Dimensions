@@ -1,34 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { usePlayback } from "@/hooks/usePlayback";
+import { PlaybackControls } from "@/components/ui/PlaybackControls";
+import type { Dictionary } from "@/types/content";
 
-export function LineExperiment({ positionLabel }: { positionLabel: string }) {
-  const [t, setT] = useState(0.5);
+type Labels = Dictionary["experiments"]["line"] & Dictionary["ui"];
+type Props = { labels: Labels; variant?: "see" | "explore"; accent?: string };
+
+const START = 8;
+const END = 92;
+const TICKS = [0, 0.25, 0.5, 0.75, 1];
+
+export function LineExperiment({ labels, variant = "explore", accent = "#6e8fa8" }: Props) {
+  const playback = usePlayback({
+    duration: 7000,
+    autoPlay: variant === "see",
+    initialT: variant === "explore" ? 0.5 : 0,
+    staticT: 0.75,
+  });
+
+  const t = playback.t;
+  const x = START + (END - START) * t;
+
   return (
     <div className="p-4 sm:p-6">
-      <div className="h-72 sm:h-96 border border-border bg-[#fcfcfa] flex items-center px-10 sm:px-20">
-        <div className="relative w-full">
-          <div className="h-px bg-dim-1d/40 w-full" />
-          <div className="absolute top-1/2 -translate-y-1/2 left-0 w-2 h-2 rounded-full bg-dim-1d/40 -translate-x-1/2" />
-          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-2 h-2 rounded-full bg-dim-1d/40 translate-x-1/2" />
-          <div
-            className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-dim-1d -translate-x-1/2"
-            style={{ left: `${t * 100}%` }}
-          />
-        </div>
+      <div role="img" aria-label={labels.hint} className="h-48 sm:h-64 border border-border bg-[#fcfcfa]">
+        <svg viewBox="0 0 100 60" className="h-full w-full" aria-hidden>
+          <line x1={START} y1="30" x2={END} y2="30" stroke="#24272b" strokeOpacity="0.25" />
+          <line x1={START} y1="30" x2={x} y2="30" stroke={accent} strokeWidth="1.4" />
+          {TICKS.map((tick) => {
+            const px = START + (END - START) * tick;
+            return (
+              <g key={tick}>
+                <line x1={px} y1="27" x2={px} y2="33" stroke="#24272b" strokeOpacity="0.3" />
+                <text x={px} y="45" textAnchor="middle" fontSize="3.2" fill="#777a7d">
+                  {tick.toFixed(2)}
+                </text>
+              </g>
+            );
+          })}
+          <circle cx={x} cy="30" r="2.6" fill={accent} />
+        </svg>
       </div>
-      <div className="mt-4 flex items-center gap-4">
-        <input
-          type="range"
-          min={0}
-          max={1000}
-          value={Math.round(t * 1000)}
-          onChange={(e) => setT(Number(e.target.value) / 1000)}
-          className="w-full accent-[#6e8fa8]"
-          aria-label={positionLabel}
-        />
-        <span className="text-xs text-muted font-mono w-20">x: {t.toFixed(2)}</span>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted font-mono">
+        <span>{labels.coordinate}: {t.toFixed(2)}</span>
+        <span>{labels.width}: 0</span>
       </div>
+      <PlaybackControls
+        t={t}
+        playing={playback.playing}
+        onToggle={playback.toggle}
+        onScrub={playback.scrub}
+        onReset={playback.reset}
+        labels={labels}
+        accent={accent}
+      />
+      <p className="mt-3 text-xs text-muted">{labels.hint}</p>
     </div>
   );
 }

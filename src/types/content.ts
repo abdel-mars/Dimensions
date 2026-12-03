@@ -46,12 +46,58 @@ export interface Dictionary {
     advanced: string;
     reset: string;
   };
+  ui: {
+    play: string;
+    pause: string;
+    reset: string;
+    speed: string;
+    scrub: string;
+    axes: string;
+  };
   experiments: {
-    point: { label: string; size: string };
-    line: { position: string };
-    plane: { planeLabel: string; crossSection: string; sphereHeight: string; noIntersection: string; circleRadius: string };
-    cube: { hint: string };
-    tesseract: { xw: string; yw: string; zw: string; distance: string; animate: string; verticesEdges: string };
+    point: { label: string; size: string; hint: string };
+    line: { position: string; coordinate: string; width: string; hint: string };
+    plane: {
+      planeLabel: string;
+      crossSection: string;
+      sphereHeight: string;
+      noIntersection: string;
+      circleRadius: string;
+      hint: string;
+      flatView: string;
+      radius: string;
+    };
+    cube: {
+      hint: string;
+      build: string;
+      showFaces: string;
+      vertices: string;
+      edges: string;
+      faces: string;
+    };
+    tesseract: {
+      projection: string;
+      perspective: string;
+      orthographic: string;
+      ignoreW: string;
+      rotation: string;
+      none: string;
+      xw: string;
+      yw: string;
+      zw: string;
+      xwzw: string;
+      construction: string;
+      cube: string;
+      copy: string;
+      connect: string;
+      distance: string;
+      animate: string;
+      verticesEdges: string;
+      trackedW: string;
+      legend: string;
+      axes: string;
+      hint: string;
+    };
   };
   dimensions: Record<DimensionId, DimensionLesson>;
 }

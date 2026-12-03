@@ -15,12 +15,14 @@ export function LessonShell({
   dict,
   lesson,
   nextId,
+  seeVisual,
   experiment,
 }: {
   lang: Locale;
   dict: Dictionary;
   lesson: DimensionLesson;
   nextId: DimensionId | null;
+  seeVisual: React.ReactNode;
   experiment: React.ReactNode;
 }) {
   return (
@@ -31,7 +33,7 @@ export function LessonShell({
 
       <header className="max-w-3xl mb-14">
         <div className="text-xs tracking-[0.2em] mb-3" style={{ color: accent[lesson.id] }}>
-          {lesson.number}
+          {lesson.number} · {dict.lesson.discover}
         </div>
         <h1 className="text-3xl sm:text-5xl font-medium tracking-tight mb-5">{lesson.name}</h1>
         <p className="text-lg text-muted">{lesson.discoverQuestion}</p>
@@ -41,6 +43,7 @@ export function LessonShell({
         <section aria-labelledby="see-heading">
           <h2 id="see-heading" className="text-xs tracking-[0.18em] uppercase text-muted mb-4">{dict.lesson.see}</h2>
           <p className="text-sm text-muted max-w-2xl mb-6">{lesson.seeCaption}</p>
+          <div className="border border-border bg-white/40">{seeVisual}</div>
         </section>
 
         <section aria-labelledby="explore-heading">

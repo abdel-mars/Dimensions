@@ -1,5 +1,15 @@
-import { rotate4D, project4Dto3D, type Vec4 } from "@/lib/math/vec4";
+import {
+  rotate4D,
+  project4Dto3D,
+  type ProjectionMode,
+  type Vec3,
+  type Vec4,
+} from "@/lib/math/vec4";
 
+export type RotationPlane = "none" | "xw" | "yw" | "zw" | "xwzw";
+export type Edge = [number, number];
+
+/** The 16 corners of a hypercube, each coordinate ±1. */
 export function tesseractVertices(): Vec4[] {
   const verts: Vec4[] = [];
   for (let i = 0; i < 16; i++) {
@@ -13,8 +23,9 @@ export function tesseractVertices(): Vec4[] {
   return verts;
 }
 
-export function tesseractEdges(): [number, number][] {
-  const edges: [number, number][] = [];
+/** Two corners share an edge when they differ in exactly one coordinate. */
+export function tesseractEdges(): Edge[] {
+  const edges: Edge[] = [];
   for (let i = 0; i < 16; i++) {
     for (let j = i + 1; j < 16; j++) {
       let diff = 0;
@@ -25,17 +36,51 @@ export function tesseractEdges(): [number, number][] {
   return edges;
 }
 
-export function projectedTesseract(
-  angleXW: number,
-  angleYW: number,
-  angleZW: number,
-  distance: number
-): { points: [number, number, number][]; edges: [number, number][] } {
-  const verts = tesseractVertices().map((v) => {
-    let r = rotate4D(v, 0, 3, angleXW);
-    r = rotate4D(r, 1, 3, angleYW);
-    r = rotate4D(r, 2, 3, angleZW);
-    return project4Dto3D(r, distance);
+/**
+ * The tesseract is two cubes (W = -1 and W = +1) joined by eight edges.
+ * Keeping the three edge families separate makes the structure readable.
+ */
+export function classifyTesseractEdges(): { near: Edge[]; far: Edge[]; connectors: Edge[] } {
+  const near: Edge[] = [];
+  const far: Edge[] = [];
+  const connectors: Edge[] = [];
+  for (const [i, j] of tesseractEdges()) {
+    const wi = (i >> 3) & 1;
+    const wj = (j >> 3) & 1;
+    if (wi !== wj) connectors.push([i, j]);
+    else if (wi === 0) near.push([i, j]);
+    else far.push([i, j]);
+  }
+  return { near, far, connectors };
+}
+
+/** Rotate only in planes that involve W (or not at all). */
+export function rotateTesseractVertices(
+  vertices: Vec4[],
+  plane: RotationPlane,
+  angle: number
+): Vec4[] {
+  if (plane === "none") return vertices;
+  return vertices.map((v) => {
+    let r = v;
+    if (plane === "xw" || plane === "xwzw") r = rotate4D(r, 0, 3, angle);
+    if (plane === "yw") r = rotate4D(r, 1, 3, angle);
+    if (plane === "zw" || plane === "xwzw") {
+      r = rotate4D(r, 2, 3, plane === "xwzw" ? angle * 0.6 : angle);
+    }
+    return r;
   });
-  return { points: verts, edges: tesseractEdges() };
+}
+
+export function projectedTesseract(
+  plane: RotationPlane,
+  angle: number,
+  mode: ProjectionMode,
+  distance: number
+): { points: Vec3[]; edges: Edge[] } {
+  const rotated = rotateTesseractVertices(tesseractVertices(), plane, angle);
+  return {
+    points: rotated.map((v) => project4Dto3D(v, mode, distance)),
+    edges: tesseractEdges(),
+  };
 }

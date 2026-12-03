@@ -28,22 +28,45 @@ export default function DimensionPage({ params }: { params: { lang: string; id: 
   const id = params.id as DimensionId;
   const dict = getDictionary(lang);
   const lesson = dict.dimensions[id];
-  const next = nextId[id];
+  const ui = dict.ui;
 
-  const experiment = (() => {
+  const views = (() => {
     switch (id) {
-      case "0d":
-        return <PointExperiment label={dict.experiments.point.label} sizeLabel={dict.experiments.point.size} />;
-      case "1d":
-        return <LineExperiment positionLabel={dict.experiments.line.position} />;
-      case "2d":
-        return <PlaneExperiment labels={dict.experiments.plane} />;
-      case "3d":
-        return <CubeExperiment hint={dict.experiments.cube.hint} />;
-      case "4d":
-        return <TesseractExperiment labels={dict.experiments.tesseract} />;
-      default:
-        return null;
+      case "0d": {
+        const labels = { ...dict.experiments.point, ...ui };
+        return {
+          see: <PointExperiment labels={labels} variant="see" />,
+          explore: <PointExperiment labels={labels} variant="explore" />,
+        };
+      }
+      case "1d": {
+        const labels = { ...dict.experiments.line, ...ui };
+        return {
+          see: <LineExperiment labels={labels} variant="see" />,
+          explore: <LineExperiment labels={labels} variant="explore" />,
+        };
+      }
+      case "2d": {
+        const labels = { ...dict.experiments.plane, ...ui };
+        return {
+          see: <PlaneExperiment labels={labels} variant="see" />,
+          explore: <PlaneExperiment labels={labels} variant="explore" />,
+        };
+      }
+      case "3d": {
+        const labels = { ...dict.experiments.cube, ...ui };
+        return {
+          see: <CubeExperiment labels={labels} variant="see" />,
+          explore: <CubeExperiment labels={labels} variant="explore" />,
+        };
+      }
+      case "4d": {
+        const labels = { ...dict.experiments.tesseract, ...ui };
+        return {
+          see: <TesseractExperiment labels={labels} variant="see" />,
+          explore: <TesseractExperiment labels={labels} variant="explore" />,
+        };
+      }
     }
   })();
 
@@ -52,8 +75,9 @@ export default function DimensionPage({ params }: { params: { lang: string; id: 
       lang={lang}
       dict={dict}
       lesson={lesson}
-      nextId={next}
-      experiment={experiment}
+      nextId={nextId[id]}
+      seeVisual={views.see}
+      experiment={views.explore}
     />
   );
 }
