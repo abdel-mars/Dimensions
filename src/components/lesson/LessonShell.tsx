@@ -15,6 +15,8 @@ export function LessonShell({
   dict,
   lesson,
   nextId,
+  journey = false,
+  step = 1,
   seeVisual,
   experiment,
 }: {
@@ -22,13 +24,27 @@ export function LessonShell({
   dict: Dictionary;
   lesson: DimensionLesson;
   nextId: DimensionId | null;
+  journey?: boolean;
+  step?: number;
   seeVisual: React.ReactNode;
   experiment: React.ReactNode;
 }) {
+  const journeyQuery = journey ? "?journey=1" : "";
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 sm:py-16">
       <div className="mb-10">
         <DimensionProgress lang={lang} current={lesson.id} dict={dict} />
+        {journey && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-strong">
+            <span>{dict.journey.label} · {dict.journey.step.replace("{n}", String(step))}</span>
+            <Link
+              href={`/${lang}`}
+              className="underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors"
+            >
+              {dict.journey.exit}
+            </Link>
+          </div>
+        )}
       </div>
 
       <header className="max-w-3xl mb-14">
@@ -72,11 +88,11 @@ export function LessonShell({
         <section aria-labelledby="continue-heading" className="pt-4 border-t border-border flex flex-wrap gap-4">
           <h2 id="continue-heading" className="sr-only">{dict.lesson.continue}</h2>
           <Link href={`/${lang}`} className="px-5 py-3 text-sm border border-border text-muted-strong hover:text-foreground transition-colors">
-            {dict.nav.backHome}
+            {journey ? dict.journey.exit : dict.nav.backHome}
           </Link>
           {nextId ? (
             <Link
-              href={`/${lang}/dimension/${nextId}`}
+              href={`/${lang}/dimension/${nextId}${journeyQuery}`}
               className="px-5 py-3 text-sm border border-foreground hover:bg-foreground hover:text-background transition-colors"
             >
               {dict.nav.nextDimension}
@@ -86,7 +102,7 @@ export function LessonShell({
               href={`/${lang}`}
               className="px-5 py-3 text-sm border border-foreground hover:bg-foreground hover:text-background transition-colors"
             >
-              {dict.nav.startJourney}
+              {journey ? dict.journey.complete : dict.nav.startJourney}
             </Link>
           )}
         </section>

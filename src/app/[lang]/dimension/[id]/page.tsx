@@ -18,11 +18,18 @@ export function generateStaticParams() {
   return ["en", "fr", "ar"].flatMap((lang) => ids.map((id) => ({ lang, id })));
 }
 
-export default function DimensionPage({ params }: { params: { lang: string; id: string } }) {
+export default function DimensionPage({
+  params,
+  searchParams,
+}: {
+  params: { lang: string; id: string };
+  searchParams?: { journey?: string | string[] };
+}) {
   if (!isLocale(params.lang) || !ids.includes(params.id as DimensionId)) notFound();
   const lang = params.lang;
   const id = params.id as DimensionId;
   const dict = getDictionary(lang);
+  const journey = searchParams?.journey === "1";
 
   return (
     <LessonShell
@@ -30,6 +37,8 @@ export default function DimensionPage({ params }: { params: { lang: string; id: 
       dict={dict}
       lesson={dict.dimensions[id]}
       nextId={nextId[id]}
+      journey={journey}
+      step={ids.indexOf(id) + 1}
       seeVisual={<ExperimentView id={id} dict={dict} variant="see" />}
       experiment={<ExperimentView id={id} dict={dict} variant="explore" />}
     />

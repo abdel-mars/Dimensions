@@ -19,6 +19,12 @@ export const ar: Dictionary = {
     subtitle: "لنكتشفها، واحدًا تلو الآخر.",
     progressionLabel: "تسلسل الأبعاد",
   },
+  journey: {
+    label: "الرحلة",
+    step: "الخطوة {n} من 5",
+    exit: "الخروج من الرحلة",
+    complete: "اكتملت الرحلة",
+  },
   lesson: {
     discover: "اكتشف",
     see: "شاهد",

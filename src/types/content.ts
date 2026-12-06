@@ -35,6 +35,12 @@ export interface Dictionary {
     subtitle: string;
     progressionLabel: string;
   };
+  journey: {
+    label: string;
+    step: string;
+    exit: string;
+    complete: string;
+  };
   lesson: {
     discover: string;
     see: string;

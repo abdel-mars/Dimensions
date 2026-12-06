@@ -7,6 +7,11 @@ import type { Locale } from "@/types/content";
 
 const STORAGE_KEY = "dimension-explorer-lang";
 
+function withQuery(path: string) {
+  const query = typeof window === "undefined" ? "" : window.location.search;
+  return `${path}${query}`;
+}
+
 export function LanguageSwitcher({ lang, label }: { lang: Locale; label: string }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -18,7 +23,7 @@ export function LanguageSwitcher({ lang, label }: { lang: Locale; label: string 
         const segments = pathname.split("/");
         if (segments.length > 1) {
           segments[1] = saved;
-          router.replace(segments.join("/"));
+          router.replace(withQuery(segments.join("/")));
         }
       }
     } catch {}
@@ -32,7 +37,7 @@ export function LanguageSwitcher({ lang, label }: { lang: Locale; label: string 
     } catch {}
     const segments = pathname.split("/");
     if (segments.length > 1) segments[1] = next;
-    router.push(segments.join("/") || `/${next}`);
+    router.push(withQuery(segments.join("/") || `/${next}`));
   }
 
   return (

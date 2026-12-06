@@ -19,6 +19,12 @@ export const fr: Dictionary = {
     subtitle: "Découvrons-les, une par une.",
     progressionLabel: "Progression des dimensions",
   },
+  journey: {
+    label: "Voyage",
+    step: "Étape {n} sur 5",
+    exit: "Quitter le voyage",
+    complete: "Voyage terminé",
+  },
   lesson: {
     discover: "Découvrir",
     see: "Voir",
