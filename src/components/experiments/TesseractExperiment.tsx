@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { PlaybackControls } from "@/components/ui/PlaybackControls";
+import { LazyMount } from "@/components/ui/LazyMount";
 import { TesseractScene, type ConstructionStep } from "@/components/experiments/TesseractScene";
 import type { RotationPlane } from "@/lib/geometry/tesseract";
 import type { ProjectionMode } from "@/lib/math/vec4";
@@ -35,6 +36,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
     if (reduced) setPlaying(false);
   }, [reduced]);
 
+  const dpr: [number, number] = variant === "see" ? [1, 1.25] : [1, 2];
   const scene = (
     <TesseractScene
       plane={plane}
@@ -48,19 +50,20 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
       accent={accent}
       onWChange={setTrackedW}
       interactive={variant === "explore"}
+      dpr={dpr}
     />
   );
 
   if (variant === "see") {
     return (
       <div className="p-4 sm:p-6">
-        <div
+        <LazyMount
           role="img"
           aria-label={labels.hint}
           className="h-56 sm:h-72 border border-border bg-[#fcfcfa]"
         >
           {scene}
-        </div>
+        </LazyMount>
         <PlaybackControls
           t={0}
           playing={playing}
@@ -77,7 +80,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
 
   return (
     <div className="p-4 sm:p-6">
-      <div
+      <LazyMount
         role="img"
         aria-label={labels.hint}
         className="relative h-72 sm:h-[26rem] border border-border bg-[#fcfcfa]"
@@ -86,7 +89,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
         <span className="absolute top-3 start-3 text-xs font-mono text-muted bg-background/80 px-2 py-1">
           {labels.verticesEdges}
         </span>
-      </div>
+      </LazyMount>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3" aria-label={labels.legend}>

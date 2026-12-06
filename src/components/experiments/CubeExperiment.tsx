@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import * as THREE from "three";
 import { usePlayback } from "@/hooks/usePlayback";
 import { PlaybackControls } from "@/components/ui/PlaybackControls";
+import { LazyMount } from "@/components/ui/LazyMount";
 import type { Dictionary } from "@/types/content";
 
 type Labels = Dictionary["experiments"]["cube"] & Dictionary["ui"];
@@ -53,15 +54,16 @@ export function CubeExperiment({ labels, variant = "explore", accent = "#c2a45e"
   });
   const [showFaces, setShowFaces] = useState(true);
   const build = Math.min(1, playback.t / 0.8);
+  const dpr: [number, number] = variant === "see" ? [1, 1.25] : [1, 2];
 
   return (
     <div className="p-4 sm:p-6">
-      <div
+      <LazyMount
         role="img"
         aria-label={labels.hint}
         className={`border border-border bg-[#fcfcfa] ${variant === "see" ? "h-56 sm:h-72" : "h-72 sm:h-96"}`}
       >
-        <Canvas camera={{ position: [4.2, 3.2, 4.6], fov: 42 }} dpr={[1, 2]}>
+        <Canvas camera={{ position: [4.2, 3.2, 4.6], fov: 42 }} dpr={dpr}>
           <CubeScene
             build={build}
             showFaces={showFaces}
@@ -70,7 +72,7 @@ export function CubeExperiment({ labels, variant = "explore", accent = "#c2a45e"
           />
           {variant === "explore" && <OrbitControls enablePan={false} minDistance={2.5} maxDistance={10} />}
         </Canvas>
-      </div>
+      </LazyMount>
 
       <PlaybackControls
         t={playback.t}

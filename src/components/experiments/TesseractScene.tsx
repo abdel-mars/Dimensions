@@ -161,11 +161,12 @@ function Scene({
 
 export function TesseractScene({
   interactive = false,
+  dpr = [1, 2],
   ...props
-}: SceneProps & { interactive?: boolean }) {
+}: SceneProps & { interactive?: boolean; dpr?: [number, number] }) {
   return (
     <div className="h-full w-full">
-      <Canvas camera={{ position: [0, 0, 3.4], fov: 45 }} dpr={[1, 2]}>
+      <Canvas camera={{ position: [0, 0, 3.4], fov: 45 }} dpr={dpr}>
         <CameraRig projection={props.projection} />
         <Scene {...props} />
         {interactive && <OrbitControls enablePan={false} minDistance={2.5} maxDistance={12} />}

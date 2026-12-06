@@ -5,6 +5,7 @@ import { Line, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { usePlayback } from "@/hooks/usePlayback";
 import { PlaybackControls } from "@/components/ui/PlaybackControls";
+import { LazyMount } from "@/components/ui/LazyMount";
 import type { Dictionary } from "@/types/content";
 
 type Labels = Dictionary["experiments"]["plane"] & Dictionary["ui"];
@@ -86,16 +87,17 @@ export function PlaneExperiment({ labels, variant = "explore", accent = "#c97c74
   const height = 1.8 - 3.6 * playback.t;
   const intersects = Math.abs(height) < 1;
   const radius = intersects ? Math.sqrt(1 - height * height) : 0;
+  const dpr: [number, number] = variant === "see" ? [1, 1.25] : [1, 2];
 
   return (
     <div className="p-4 sm:p-6">
       <div className="grid gap-6 lg:grid-cols-[1fr_240px]">
-        <div
+        <LazyMount
           role="img"
           aria-label={labels.planeLabel}
           className={`border border-border bg-[#fcfcfa] ${variant === "see" ? "h-56 sm:h-72" : "h-72 sm:h-96"}`}
         >
-          <Canvas camera={{ position: [4.2, 3.4, 4.8], fov: 42 }} dpr={[1, 2]}>
+          <Canvas camera={{ position: [4.2, 3.4, 4.8], fov: 42 }} dpr={dpr}>
             <SliceScene
               height={height}
               radius={radius}
@@ -103,7 +105,7 @@ export function PlaneExperiment({ labels, variant = "explore", accent = "#c97c74
               interactive={variant === "explore"}
             />
           </Canvas>
-        </div>
+        </LazyMount>
 
         <div className="border border-border p-4 bg-[#fcfcfa] flex flex-col">
           <div className="text-xs tracking-[0.15em] uppercase text-muted mb-3">{labels.flatView}</div>
