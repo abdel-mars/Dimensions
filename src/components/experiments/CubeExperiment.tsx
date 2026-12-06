@@ -2,8 +2,9 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Edges, OrbitControls } from "@react-three/drei";
-import { useRef, useState } from "react";
+import { useRef, useState, type ElementRef } from "react";
 import * as THREE from "three";
+import { orbitWithKeys } from "@/components/ui/orbitKeyboard";
 import { usePlayback } from "@/hooks/usePlayback";
 import { PlaybackControls } from "@/components/ui/PlaybackControls";
 import { LazyMount } from "@/components/ui/LazyMount";
@@ -11,6 +12,7 @@ import type { Dictionary } from "@/types/content";
 
 type Labels = Dictionary["experiments"]["cube"] & Dictionary["ui"];
 type Props = { labels: Labels; variant?: "see" | "explore"; accent?: string };
+type ControlsRef = ElementRef<typeof OrbitControls>;
 
 function CubeScene({
   build,
@@ -53,6 +55,7 @@ export function CubeExperiment({ labels, variant = "explore", accent = "#c2a45e"
     staticT: 0.9,
   });
   const [showFaces, setShowFaces] = useState(true);
+  const controls = useRef<ControlsRef>(null);
   const build = Math.min(1, playback.t / 0.8);
   const dpr: [number, number] = variant === "see" ? [1, 1.25] : [1, 2];
 
@@ -61,6 +64,8 @@ export function CubeExperiment({ labels, variant = "explore", accent = "#c2a45e"
       <LazyMount
         role="img"
         aria-label={labels.hint}
+        tabIndex={variant === "explore" ? 0 : undefined}
+        onKeyDown={variant === "explore" ? (e) => orbitWithKeys(e, controls.current) : undefined}
         className={`border border-border bg-[#fcfcfa] ${variant === "see" ? "h-56 sm:h-72" : "h-72 sm:h-96"}`}
       >
         <Canvas camera={{ position: [4.2, 3.2, 4.6], fov: 42 }} dpr={dpr}>
@@ -70,7 +75,9 @@ export function CubeExperiment({ labels, variant = "explore", accent = "#c2a45e"
             autoRotate={variant === "see" && !playback.reduced}
             accent={accent}
           />
-          {variant === "explore" && <OrbitControls enablePan={false} minDistance={2.5} maxDistance={10} />}
+          {variant === "explore" && (
+            <OrbitControls ref={controls} enablePan={false} minDistance={2.5} maxDistance={10} />
+          )}
         </Canvas>
       </LazyMount>
 
@@ -86,7 +93,7 @@ export function CubeExperiment({ labels, variant = "explore", accent = "#c2a45e"
 
       {variant === "explore" ? (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <label className="flex items-center gap-2 text-xs text-muted">
+          <label className="flex items-center gap-2 text-xs text-muted-strong">
             <input
               type="checkbox"
               checked={showFaces}
@@ -95,14 +102,14 @@ export function CubeExperiment({ labels, variant = "explore", accent = "#c2a45e"
             />
             {labels.showFaces}
           </label>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted font-mono">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-strong font-mono">
             <span>{labels.vertices}</span>
             <span>{labels.edges}</span>
             <span>{labels.faces}</span>
           </div>
         </div>
       ) : (
-        <p className="mt-3 text-xs text-muted">{labels.hint}</p>
+        <p className="mt-3 text-xs text-muted-strong">{labels.hint}</p>
       )}
     </div>
   );

@@ -37,7 +37,7 @@ export function PointExperiment({ labels, variant = "explore", accent = "#8a8680
             <circle cx={x} cy={y} r="3.2" fill={accent} />
           </svg>
         </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted font-mono">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-strong font-mono">
           <span>x: {(x / 100).toFixed(2)}, y: {(1 - y / 100).toFixed(2)}</span>
           <span>{labels.size}: 0</span>
         </div>
@@ -90,15 +90,15 @@ export function PointExperiment({ labels, variant = "explore", accent = "#8a8680
           style={{ left: `${pos.x}%`, top: `${pos.y}%`, backgroundColor: accent }}
         />
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted font-mono">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-strong font-mono">
         <span>x: {(pos.x / 100).toFixed(2)}, y: {(1 - pos.y / 100).toFixed(2)}</span>
         <span>{labels.size}: 0</span>
       </div>
       <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-4">
-        <span className="text-xs text-muted">{labels.hint}</span>
+        <span className="text-xs text-muted-strong">{labels.hint}</span>
         <button
           type="button"
-          className="border border-border px-3 py-1.5 text-xs tracking-wide text-muted hover:border-foreground hover:text-foreground transition-colors"
+          className="border border-border px-3 py-1.5 text-xs tracking-wide text-muted-strong hover:border-foreground hover:text-foreground transition-colors"
           onClick={() => setPos({ x: 50, y: 50 })}
         >
           {labels.reset}

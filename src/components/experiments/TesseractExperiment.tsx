@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { PlaybackControls } from "@/components/ui/PlaybackControls";
 import { LazyMount } from "@/components/ui/LazyMount";
-import { TesseractScene, type ConstructionStep } from "@/components/experiments/TesseractScene";
+import { orbitWithKeys } from "@/components/ui/orbitKeyboard";
+import {
+  TesseractScene,
+  type ConstructionStep,
+  type ControlsRef,
+} from "@/components/experiments/TesseractScene";
 import type { RotationPlane } from "@/lib/geometry/tesseract";
 import type { ProjectionMode } from "@/lib/math/vec4";
 import type { Dictionary } from "@/types/content";
@@ -31,6 +36,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
   const [showAxes, setShowAxes] = useState(variant === "explore");
   const [resetKey, setResetKey] = useState(0);
   const [trackedW, setTrackedW] = useState(1);
+  const controls = useRef<ControlsRef>(null);
 
   useEffect(() => {
     if (reduced) setPlaying(false);
@@ -51,6 +57,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
       onWChange={setTrackedW}
       interactive={variant === "explore"}
       dpr={dpr}
+      controlsRef={controls}
     />
   );
 
@@ -83,15 +90,17 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
       <LazyMount
         role="img"
         aria-label={labels.hint}
+        tabIndex={0}
+        onKeyDown={(e) => orbitWithKeys(e, controls.current)}
         className="relative h-72 sm:h-[26rem] border border-border bg-[#fcfcfa]"
       >
         {scene}
-        <span className="absolute top-3 start-3 text-xs font-mono text-muted bg-background/80 px-2 py-1">
+        <span className="absolute top-3 start-3 text-xs font-mono text-muted-strong bg-background/80 px-2 py-1">
           {labels.verticesEdges}
         </span>
       </LazyMount>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-strong">
         <div className="flex flex-wrap items-center gap-3" aria-label={labels.legend}>
           {AXIS_LEGEND.map(([letter, color]) => (
             <span key={letter} className="inline-flex items-center gap-1.5">
@@ -100,12 +109,14 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
             </span>
           ))}
         </div>
-        <span className="font-mono">{labels.trackedW}: {trackedW.toFixed(2)}</span>
+        <span className="font-mono" role="status" aria-live="polite" aria-atomic="true">
+          {labels.trackedW}: {trackedW.toFixed(2)}
+        </span>
       </div>
 
       <div className="mt-5 grid gap-6 sm:grid-cols-2">
         <div>
-          <div className="text-xs tracking-[0.15em] uppercase text-muted mb-2">{labels.construction}</div>
+          <div className="text-xs tracking-[0.15em] uppercase text-muted-strong mb-2">{labels.construction}</div>
           <SegmentedControl
             label={labels.construction}
             value={String(construction) as "0" | "1" | "2"}
@@ -119,7 +130,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
         </div>
 
         <div>
-          <div className="text-xs tracking-[0.15em] uppercase text-muted mb-2">{labels.projection}</div>
+          <div className="text-xs tracking-[0.15em] uppercase text-muted-strong mb-2">{labels.projection}</div>
           <SegmentedControl
             label={labels.projection}
             value={projection}
@@ -131,7 +142,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
             onChange={setProjection}
           />
           {projection === "perspective" && (
-            <label className="block mt-3 text-xs text-muted">
+            <label className="block mt-3 text-xs text-muted-strong">
               {labels.distance}
               <input
                 type="range"
@@ -148,7 +159,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
         </div>
 
         <div>
-          <div className="text-xs tracking-[0.15em] uppercase text-muted mb-2">{labels.rotation}</div>
+          <div className="text-xs tracking-[0.15em] uppercase text-muted-strong mb-2">{labels.rotation}</div>
           <SegmentedControl
             label={labels.rotation}
             value={plane}
@@ -164,24 +175,24 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
         </div>
 
         <div>
-          <div className="text-xs tracking-[0.15em] uppercase text-muted mb-2">&nbsp;</div>
+          <div className="text-xs tracking-[0.15em] uppercase text-muted-strong mb-2">&nbsp;</div>
           <div className="flex items-center gap-3">
             <button
               type="button"
-              className="border border-border px-3 py-1.5 text-xs tracking-wide text-muted hover:border-foreground hover:text-foreground transition-colors"
+              className="border border-border px-3 py-1.5 text-xs tracking-wide text-muted-strong hover:border-foreground hover:text-foreground transition-colors"
               onClick={() => setPlaying((p) => !p)}
             >
               {playing ? labels.pause : labels.play}
             </button>
             <button
               type="button"
-              className="border border-border px-3 py-1.5 text-xs tracking-wide text-muted hover:border-foreground hover:text-foreground transition-colors"
+              className="border border-border px-3 py-1.5 text-xs tracking-wide text-muted-strong hover:border-foreground hover:text-foreground transition-colors"
               onClick={() => setResetKey((k) => k + 1)}
             >
               {labels.reset}
             </button>
           </div>
-          <label className="block mt-3 text-xs text-muted">
+          <label className="block mt-3 text-xs text-muted-strong">
             {labels.speed}
             <input
               type="range"
@@ -194,7 +205,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
               style={{ accentColor: accent }}
             />
           </label>
-          <label className="flex items-center gap-2 mt-3 text-xs text-muted">
+          <label className="flex items-center gap-2 mt-3 text-xs text-muted-strong">
             <input
               type="checkbox"
               checked={showAxes}
@@ -206,7 +217,7 @@ export function TesseractExperiment({ labels, variant = "explore", accent = "#8b
         </div>
       </div>
 
-      <p className="mt-5 text-xs text-muted">{labels.hint}</p>
+      <p className="mt-5 text-xs text-muted-strong">{labels.hint}</p>
     </div>
   );
 }

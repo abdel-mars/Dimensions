@@ -41,25 +41,25 @@ export function LessonShell({
 
       <div className="grid gap-14">
         <section aria-labelledby="see-heading">
-          <h2 id="see-heading" className="text-xs tracking-[0.18em] uppercase text-muted mb-4">{dict.lesson.see}</h2>
-          <p className="text-sm text-muted max-w-2xl mb-6">{lesson.seeCaption}</p>
+          <h2 id="see-heading" className="text-xs tracking-[0.18em] uppercase text-muted-strong mb-4">{dict.lesson.see}</h2>
+          <p className="text-sm text-muted-strong max-w-2xl mb-6">{lesson.seeCaption}</p>
           <div className="border border-border bg-white/40">{seeVisual}</div>
         </section>
 
         <section aria-labelledby="explore-heading">
-          <h2 id="explore-heading" className="text-xs tracking-[0.18em] uppercase text-muted mb-4">{dict.lesson.explore}</h2>
-          <p className="text-sm text-muted max-w-2xl mb-6">{lesson.exploreInstructions}</p>
+          <h2 id="explore-heading" className="text-xs tracking-[0.18em] uppercase text-muted-strong mb-4">{dict.lesson.explore}</h2>
+          <p className="text-sm text-muted-strong max-w-2xl mb-6">{lesson.exploreInstructions}</p>
           <div className="border border-border bg-white/40">{experiment}</div>
         </section>
 
         <section aria-labelledby="understand-heading" className="max-w-3xl">
-          <h2 id="understand-heading" className="text-xs tracking-[0.18em] uppercase text-muted mb-4">{dict.lesson.understand}</h2>
+          <h2 id="understand-heading" className="text-xs tracking-[0.18em] uppercase text-muted-strong mb-4">{dict.lesson.understand}</h2>
           <p className="text-lg leading-relaxed mb-6">{lesson.understandBeginner}</p>
           <details className="border-t border-border py-4">
-            <summary className="cursor-pointer text-sm text-muted hover:text-foreground">
+            <summary className="cursor-pointer text-sm text-muted-strong hover:text-foreground">
               {dict.lesson.intermediate} / {dict.lesson.advanced}
             </summary>
-            <div className="mt-4 space-y-4 text-sm text-muted leading-relaxed">
+            <div className="mt-4 space-y-4 text-sm text-muted-strong leading-relaxed">
               <p><span className="text-foreground">{dict.lesson.intermediate}:</span> {lesson.understandIntermediate}</p>
               <p><span className="text-foreground">{dict.lesson.advanced}:</span> {lesson.understandAdvanced}</p>
             </div>
@@ -71,7 +71,7 @@ export function LessonShell({
 
         <section aria-labelledby="continue-heading" className="pt-4 border-t border-border flex flex-wrap gap-4">
           <h2 id="continue-heading" className="sr-only">{dict.lesson.continue}</h2>
-          <Link href={`/${lang}`} className="px-5 py-3 text-sm border border-border text-muted hover:text-foreground transition-colors">
+          <Link href={`/${lang}`} className="px-5 py-3 text-sm border border-border text-muted-strong hover:text-foreground transition-colors">
             {dict.nav.backHome}
           </Link>
           {nextId ? (

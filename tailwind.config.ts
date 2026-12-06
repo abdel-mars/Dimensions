@@ -11,7 +11,10 @@ const config: Config = {
       colors: {
         background: "var(--bg)",
         foreground: "var(--text)",
-        muted: "var(--muted)",
+        muted: {
+          DEFAULT: "var(--muted)",
+          strong: "var(--muted-strong)",
+        },
         border: "var(--border)",
         dim: {
           "0d": "var(--dim-0d)",

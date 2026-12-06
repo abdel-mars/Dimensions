@@ -42,7 +42,7 @@ export function LineExperiment({ labels, variant = "explore", accent = "#6e8fa8"
           <circle cx={x} cy="30" r="2.6" fill={accent} />
         </svg>
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted font-mono">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-strong font-mono">
         <span>{labels.coordinate}: {t.toFixed(2)}</span>
         <span>{labels.width}: 0</span>
       </div>
@@ -55,7 +55,7 @@ export function LineExperiment({ labels, variant = "explore", accent = "#6e8fa8"
         labels={labels}
         accent={accent}
       />
-      <p className="mt-3 text-xs text-muted">{labels.hint}</p>
+      <p className="mt-3 text-xs text-muted-strong">{labels.hint}</p>
     </div>
   );
 }

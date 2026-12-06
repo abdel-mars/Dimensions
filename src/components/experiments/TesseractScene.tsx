@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type ElementRef, type Ref } from "react";
 import * as THREE from "three";
 import {
   classifyTesseractEdges,
@@ -14,6 +14,7 @@ import {
 import { project4Dto3D, type ProjectionMode, type Vec4 } from "@/lib/math/vec4";
 
 export type ConstructionStep = 0 | 1 | 2;
+export type ControlsRef = ElementRef<typeof OrbitControls>;
 
 const AXES: { vector: Vec4; color: string }[] = [
   { vector: [1, 0, 0, 0], color: "#6e8fa8" },
@@ -126,7 +127,7 @@ function Scene({
       marker.current.position.set(...points[15]);
     }
 
-    if (onWChange && clock.elapsedTime - lastReport.current > 0.12) {
+    if (onWChange && clock.elapsedTime - lastReport.current > 0.75) {
       lastReport.current = clock.elapsedTime;
       onWChange(rotated[15][3]);
     }
@@ -162,14 +163,21 @@ function Scene({
 export function TesseractScene({
   interactive = false,
   dpr = [1, 2],
+  controlsRef,
   ...props
-}: SceneProps & { interactive?: boolean; dpr?: [number, number] }) {
+}: SceneProps & {
+  interactive?: boolean;
+  dpr?: [number, number];
+  controlsRef?: Ref<ControlsRef>;
+}) {
   return (
     <div className="h-full w-full">
       <Canvas camera={{ position: [0, 0, 3.4], fov: 45 }} dpr={dpr}>
         <CameraRig projection={props.projection} />
         <Scene {...props} />
-        {interactive && <OrbitControls enablePan={false} minDistance={2.5} maxDistance={12} />}
+        {interactive && (
+          <OrbitControls ref={controlsRef} enablePan={false} minDistance={2.5} maxDistance={12} />
+        )}
       </Canvas>
     </div>
   );

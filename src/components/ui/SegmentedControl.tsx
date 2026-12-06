@@ -26,7 +26,7 @@ export function SegmentedControl<T extends string>({
             className={`border px-2.5 py-1.5 text-xs tracking-wide transition-colors ${
               active
                 ? "border-foreground bg-foreground text-background"
-                : "border-border text-muted hover:border-foreground hover:text-foreground"
+                : "border-border text-muted-strong hover:border-foreground hover:text-foreground"
             }`}
           >
             {option.label}

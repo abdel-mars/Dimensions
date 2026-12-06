@@ -64,9 +64,9 @@ export default function HomePage({ params }: { params: { lang: string } }) {
                   <div className={`${accentClass[id]} mb-4`}>
                     <DimensionGlyph id={id} />
                   </div>
-                  <div className="text-xs tracking-[0.18em] text-muted mb-2">{d.number}</div>
+                  <div className="text-xs tracking-[0.18em] text-muted-strong mb-2">{d.number}</div>
                   <h2 className="text-xl font-medium mb-2">{d.name}</h2>
-                  <p className="text-sm text-muted leading-relaxed mb-4">{d.shortDescription}</p>
+                  <p className="text-sm text-muted-strong leading-relaxed mb-4">{d.shortDescription}</p>
                   <span className="text-sm text-foreground underline underline-offset-4 decoration-border group-hover:decoration-foreground transition-colors">
                     {dict.nav.explore}
                   </span>

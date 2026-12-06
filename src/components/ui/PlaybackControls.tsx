@@ -13,7 +13,7 @@ type Props = {
 };
 
 const buttonClass =
-  "border border-border px-3 py-1.5 text-xs tracking-wide text-muted hover:border-foreground hover:text-foreground transition-colors";
+  "border border-border px-3 py-1.5 text-xs tracking-wide text-muted-strong hover:border-foreground hover:text-foreground transition-colors";
 
 export function PlaybackControls({
   t,

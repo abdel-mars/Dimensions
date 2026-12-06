@@ -29,7 +29,7 @@ export function DimensionProgress({
               <Link
                 href={`/${lang}/dimension/${id}`}
                 className={`w-8 h-8 sm:w-9 sm:h-9 border text-xs flex items-center justify-center transition-colors ${
-                  isCurrent ? `${active[id]} text-white` : "border-border text-muted hover:text-foreground"
+                  isCurrent ? `${active[id]} text-white` : "border-border text-muted-strong hover:text-foreground"
                 }`}
                 aria-current={isCurrent ? "page" : undefined}
                 title={dict.dimensions[id].name}

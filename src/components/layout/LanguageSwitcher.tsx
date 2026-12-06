@@ -42,7 +42,7 @@ export function LanguageSwitcher({ lang, label }: { lang: Locale; label: string 
           key={l}
           onClick={() => switchTo(l)}
           className={`px-2 py-1 text-xs tracking-wide transition-colors ${
-            l === lang ? "text-foreground" : "text-muted hover:text-foreground"
+            l === lang ? "text-foreground" : "text-muted-strong hover:text-foreground"
           }`}
           aria-current={l === lang ? "true" : undefined}
         >

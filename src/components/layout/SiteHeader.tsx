@@ -11,7 +11,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         </Link>
         <div className="flex items-center gap-4 sm:gap-6">
           <nav aria-label={dict.nav.home} className="hidden sm:block">
-            <Link href={`/${lang}`} className="text-sm text-muted hover:text-foreground transition-colors">
+            <Link href={`/${lang}`} className="text-sm text-muted-strong hover:text-foreground transition-colors">
               {dict.nav.home}
             </Link>
           </nav>

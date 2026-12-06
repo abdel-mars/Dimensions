@@ -2,7 +2,9 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
+import { useRef, type ElementRef, type Ref } from "react";
 import * as THREE from "three";
+import { orbitWithKeys } from "@/components/ui/orbitKeyboard";
 import { usePlayback } from "@/hooks/usePlayback";
 import { PlaybackControls } from "@/components/ui/PlaybackControls";
 import { LazyMount } from "@/components/ui/LazyMount";
@@ -10,17 +12,20 @@ import type { Dictionary } from "@/types/content";
 
 type Labels = Dictionary["experiments"]["plane"] & Dictionary["ui"];
 type Props = { labels: Labels; variant?: "see" | "explore"; accent?: string };
+type ControlsRef = ElementRef<typeof OrbitControls>;
 
 function SliceScene({
   height,
   radius,
   accent,
   interactive,
+  controlsRef,
 }: {
   height: number;
   radius: number;
   accent: string;
   interactive: boolean;
+  controlsRef: Ref<ControlsRef>;
 }) {
   return (
     <>
@@ -65,6 +70,7 @@ function SliceScene({
       )}
       {interactive && (
         <OrbitControls
+          ref={controlsRef}
           enablePan={false}
           minDistance={3}
           maxDistance={9}
@@ -88,6 +94,7 @@ export function PlaneExperiment({ labels, variant = "explore", accent = "#c97c74
   const intersects = Math.abs(height) < 1;
   const radius = intersects ? Math.sqrt(1 - height * height) : 0;
   const dpr: [number, number] = variant === "see" ? [1, 1.25] : [1, 2];
+  const controls = useRef<ControlsRef>(null);
 
   return (
     <div className="p-4 sm:p-6">
@@ -95,6 +102,8 @@ export function PlaneExperiment({ labels, variant = "explore", accent = "#c97c74
         <LazyMount
           role="img"
           aria-label={labels.planeLabel}
+          tabIndex={variant === "explore" ? 0 : undefined}
+          onKeyDown={variant === "explore" ? (e) => orbitWithKeys(e, controls.current) : undefined}
           className={`border border-border bg-[#fcfcfa] ${variant === "see" ? "h-56 sm:h-72" : "h-72 sm:h-96"}`}
         >
           <Canvas camera={{ position: [4.2, 3.4, 4.8], fov: 42 }} dpr={dpr}>
@@ -103,12 +112,13 @@ export function PlaneExperiment({ labels, variant = "explore", accent = "#c97c74
               radius={radius}
               accent={accent}
               interactive={variant === "explore"}
+              controlsRef={controls}
             />
           </Canvas>
         </LazyMount>
 
         <div className="border border-border p-4 bg-[#fcfcfa] flex flex-col">
-          <div className="text-xs tracking-[0.15em] uppercase text-muted mb-3">{labels.flatView}</div>
+          <div className="text-xs tracking-[0.15em] uppercase text-muted-strong mb-3">{labels.flatView}</div>
           <svg viewBox="0 0 120 120" className="w-full max-w-[200px] mx-auto">
             <circle cx="60" cy="60" r="48" fill="none" stroke="#e6e4de" strokeDasharray="3 3" />
             <line x1="12" y1="60" x2="108" y2="60" stroke="#e6e4de" />
@@ -125,7 +135,7 @@ export function PlaneExperiment({ labels, variant = "explore", accent = "#c97c74
               />
             )}
           </svg>
-          <div className="mt-auto pt-4 text-xs text-muted font-mono">
+          <div className="mt-auto pt-4 text-xs text-muted-strong font-mono">
             {intersects ? `${labels.radius}: ${radius.toFixed(2)}` : labels.noIntersection}
           </div>
         </div>
@@ -140,11 +150,11 @@ export function PlaneExperiment({ labels, variant = "explore", accent = "#c97c74
         labels={{ ...labels, scrub: labels.sphereHeight }}
         accent={accent}
       />
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted font-mono">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-strong font-mono">
         <span>{labels.sphereHeight}: {height.toFixed(2)}</span>
         <span>{labels.circleRadius}: {radius.toFixed(2)}</span>
       </div>
-      <p className="mt-3 text-xs text-muted">{labels.hint}</p>
+      <p className="mt-3 text-xs text-muted-strong">{labels.hint}</p>
     </div>
   );
 }
