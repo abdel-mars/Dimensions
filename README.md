@@ -1,5 +1,7 @@
 # Dimension Explorer
 
+**Live:** https://dimensions-from-dreamland.vercel.app
+
 Interactive educational platform for exploring dimensions (0D → 4D).
 
 **Tagline:** Explore what you cannot see.
